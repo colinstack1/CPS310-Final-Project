@@ -1,7 +1,14 @@
 """CPS 310 Recipe & Meal Planner starter application."""
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient, suggest_random_meal
-
+from recipe_utils import (
+    filter_by_category,
+    load_config,
+    load_recipes,
+    search_by_name,
+    search_by_ingredient,
+    suggest_random_meal,
+    scale_recipe_by_servings,
+)
 
 def display_recipe(recipe):
     """Display one recipe in a readable format."""
@@ -47,6 +54,38 @@ def choose_recipe(recipes):
     display_recipe(recipes[selection - 1])
 
 
+def scale_recipe_menu(recipes):
+    """Allow users to select and scale a recipe."""
+    list_recipes(recipes)
+
+    if not recipes:
+        return
+
+    try:
+        selection = int(input("\nEnter recipe number to scale: "))
+    except ValueError:
+        print("Invalid selection.")
+        return
+
+    if selection < 1 or selection > len(recipes):
+        print("Invalid selection.")
+        return
+
+    recipe = recipes[selection - 1]
+
+    try:
+        desired_servings = int(input("Enter desired servings: "))
+        scaled_recipe = scale_recipe_by_servings(
+            recipe, desired_servings
+        )
+    except ValueError as error:
+        print(f"Invalid input: {error}")
+        return
+
+    print("\nScaled Recipe:")
+    display_recipe(scaled_recipe)
+
+
 def main():
     """Run the starter Recipe & Meal Planner."""
     config = load_config("config.json")
@@ -61,7 +100,8 @@ def main():
         print("4. View recipe details")
         print("5. Search recipes by ingredient")
         print("6. Random meal suggestion")
-        print("7. Exit")
+        print("7. Scale recipe by servings")
+        print("8. Exit")
 
         choice = input("\nChoose an option: ").strip()
 
@@ -83,13 +123,16 @@ def main():
             if recipe is None:
                 print("No recipes available.")
             else:
-                print("\nYour suggested meal:")
+                print("\nYour suggested meal: ")
                 display_recipe(recipe)
         elif choice == "7":
+            scale_recipe_menu(recipes)
+        elif choice == "8":
             print("Goodbye!")
             break
         else:
-            print("Invalid option. Please choose 1-7.")
+            print("Invalid option. Please choose 1-8.")
+
 
 
 if __name__ == "__main__":
