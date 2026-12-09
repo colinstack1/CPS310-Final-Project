@@ -1,7 +1,9 @@
 """Utility functions for the Recipe & Meal Planner."""
 
-import json, random
-
+import json
+import random
+from copy import deepcopy
+import math
 
 def load_config(filename):
     """Load application configuration from a JSON file."""
@@ -56,3 +58,46 @@ def suggest_random_meal(recipes):
         return None
 
     return random.choice(recipes)
+
+
+
+def scale_recipe_by_servings(recipe, desired_servings):
+    """Return a copy of a recipe with ingredient quantities scaled."""
+
+    if not isinstance(desired_servings, int) or isinstance(desired_servings, bool):
+        raise ValueError("Desired servings must be a whole number.")
+
+    if desired_servings <= 0:
+        raise ValueError("Desired servings must be greater than zero.")
+
+    original_servings = recipe.get("servings")
+
+    if (
+        not isinstance(original_servings, int)
+        or isinstance(original_servings, bool)
+        or original_servings <= 0
+    ):
+        raise ValueError("Original recipe servings must be a positive whole number.")
+
+    if not isinstance(recipe.get("ingredients"), list):
+        raise ValueError("Recipe ingredients must be a list.")
+
+    scaled_recipe = deepcopy(recipe)
+    scaling_factor = desired_servings / original_servings
+
+    for ingredient in scaled_recipe["ingredients"]:
+        quantity = ingredient.get("quantity")
+
+        if (
+            not isinstance(quantity, (int, float))
+            or isinstance(quantity, bool)
+            or not math.isfinite(quantity)
+            or quantity < 0
+        ):
+            raise ValueError("Ingredient quantities must be valid nonnegative numbers.")
+
+        ingredient["quantity"] = quantity * scaling_factor
+
+    scaled_recipe["servings"] = desired_servings
+
+    return scaled_recipe

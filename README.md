@@ -68,10 +68,14 @@ python3 -m pytest -v
 - Available through menu option 6.
 - GitHub Issue #2 and Pull Request #5.
 
-### 3. Scale Recipes by Servings — Planned
+### 3. Scale Recipes by Servings — Completed
 
-- Adjust ingredient quantities based on the desired number of servings.
-- Planned for the final submission.
+- Select a recipe and enter the desired serving count.
+- Automatically adjusts ingredient quantities proportionally.
+- Supports increasing and decreasing serving sizes.
+- Handles invalid serving counts and ingredient quantities.
+- Preserves the original recipe without modifying it.
+- Available through menu option 7.
 - GitHub Issue #3.
 
 ## Current Application Menu

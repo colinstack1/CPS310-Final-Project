@@ -1,9 +1,17 @@
 """Tests for the starter Recipe & Meal Planner."""
 
 import json
+from copy import deepcopy
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient, suggest_random_meal
-
+from recipe_utils import (
+    filter_by_category,
+    load_config,
+    load_recipes,
+    search_by_name,
+    search_by_ingredient,
+    suggest_random_meal,
+    scale_recipe_by_servings,
+)
 
 def test_search_by_name_finds_partial_match():
     recipes = [
@@ -144,3 +152,80 @@ def test_random_meal_does_not_modify_collection():
     suggest_random_meal(recipes)
 
     assert recipes == original
+
+
+SCALING_TEST_RECIPE = {
+    "name": "Chicken Alfredo",
+    "category": "Dinner",
+    "servings": 4,
+    "ingredients": [
+        {"name": "chicken breast", "quantity": 1.5, "unit": "lb"},
+        {"name": "fettuccine", "quantity": 12, "unit": "oz"},
+        {"name": "heavy cream", "quantity": 2, "unit": "cups"},
+        {"name": "parmesan cheese", "quantity": 1, "unit": "cup"},
+    ],
+}
+
+
+def test_scale_recipe_doubles_ingredient_quantities():
+    result = scale_recipe_by_servings(SCALING_TEST_RECIPE, 8)
+
+    assert result["servings"] == 8
+    assert result["ingredients"][0]["quantity"] == 3
+    assert result["ingredients"][1]["quantity"] == 24
+    assert result["ingredients"][2]["quantity"] == 4
+    assert result["ingredients"][3]["quantity"] == 2
+
+
+def test_scale_recipe_reduces_ingredient_quantities():
+    result = scale_recipe_by_servings(SCALING_TEST_RECIPE, 2)
+
+    assert result["servings"] == 2
+    assert result["ingredients"][0]["quantity"] == 0.75
+    assert result["ingredients"][1]["quantity"] == 6
+
+
+def test_scale_recipe_handles_fractional_quantities():
+    result = scale_recipe_by_servings(SCALING_TEST_RECIPE, 3)
+
+    assert result["ingredients"][0]["quantity"] == 1.125
+    assert result["ingredients"][2]["quantity"] == 1.5
+
+
+def test_scale_recipe_does_not_modify_original():
+    original = deepcopy(SCALING_TEST_RECIPE)
+
+    scale_recipe_by_servings(SCALING_TEST_RECIPE, 8)
+
+    assert SCALING_TEST_RECIPE == original
+
+
+def test_scale_recipe_rejects_zero_servings():
+    import pytest
+
+    with pytest.raises(ValueError):
+        scale_recipe_by_servings(SCALING_TEST_RECIPE, 0)
+
+
+def test_scale_recipe_rejects_negative_servings():
+    import pytest
+
+    with pytest.raises(ValueError):
+        scale_recipe_by_servings(SCALING_TEST_RECIPE, -2)
+
+
+def test_scale_recipe_rejects_non_integer_servings():
+    import pytest
+
+    with pytest.raises(ValueError):
+        scale_recipe_by_servings(SCALING_TEST_RECIPE, 2.5)
+
+
+def test_scale_recipe_rejects_invalid_ingredient_quantity():
+    import pytest
+
+    recipe = deepcopy(SCALING_TEST_RECIPE)
+    recipe["ingredients"][0]["quantity"] = -1
+
+    with pytest.raises(ValueError):
+        scale_recipe_by_servings(recipe, 8)
