@@ -1,5 +1,5 @@
 # CPS 310 Final Project
-# Recipe & Meal Planner
+## Recipe & Meal Planner
 
 ## Project Overview
 
@@ -7,7 +7,9 @@ The Recipe & Meal Planner is a Python-based application developed for the CPS 31
 
 The application allows users to browse recipes, search for recipes by name or ingredient, filter recipes by category, receive random meal suggestions, and scale recipes based on serving sizes.
 
-Recipe information and application configuration are stored in JSON files. The application uses a command-line interface and includes automated tests using pytest.
+Recipe information and application configuration are stored in JSON files. The application uses a command-line interface and includes automated testing with pytest.
+
+The project also incorporates Docker for containerization, GitHub Actions for continuous integration, and security and privacy practices to improve code quality and maintainability.
 
 ## Features
 
@@ -59,22 +61,23 @@ The application provides the following menu options:
 ## Project Structure
 
 ```text
-cps310-recipe-meal-planner-starter/
+CPS310-Final-Project/
 │
 ├── .github/
-│   └── workflows/          # GitHub Actions workflows (planned)
+│   └── workflows/
+│       └── tests.yml          # GitHub Actions CI workflow
 │
-├── app.py                  # Main application and menu
-├── recipe_utils.py         # Recipe utility functions
-├── recipes.json            # Recipe collection
-├── config.json             # Application configuration
-├── test_recipe_utils.py    # Automated pytest tests
-├── requirements.txt        # Python dependencies
-├── Dockerfile              # Docker image configuration
-├── .dockerignore           # Files excluded from Docker builds
-├── .gitignore              # Files excluded from Git
-├── README.md               # Project documentation
-└── reflection.md           # Project reflection
+├── .dockerignore              # Files excluded from Docker builds
+├── .gitignore                 # Files excluded from Git
+├── Dockerfile                 # Docker image configuration
+├── README.md                  # Project documentation
+├── app.py                     # Main application and menu
+├── config.json                # Application configuration
+├── recipe_utils.py            # Recipe utility functions
+├── recipes.json               # Recipe collection
+├── reflection.md              # Final project reflection
+├── requirements.txt           # Python dependencies
+└── test_recipe_utils.py       # Automated pytest tests
 ```
 
 ## Requirements
@@ -172,9 +175,9 @@ Run the complete test suite:
 python -m pytest -v
 ```
 
-### Current Test Coverage
+### Automated Test Results
 
-The project currently contains 25 automated tests:
+The project contains 25 automated tests:
 
 | Test Category | Number of Tests |
 |---|---:|
@@ -186,11 +189,14 @@ The project currently contains 25 automated tests:
 
 Tests verify normal functionality, partial and case-insensitive searches, empty results, random selection, serving calculations, fractional quantities, invalid inputs, and preservation of original recipe data.
 
-All 25 tests have successfully passed locally and inside the Docker container.
+**All 25 tests successfully passed:**
+- Locally on macOS.
+- Inside the Docker container.
+- Through the GitHub Actions automated testing workflow.
 
 ## Docker
 
-The application can also be built and executed inside a Docker container.
+The application can be built and executed inside a Docker container to provide a consistent runtime environment.
 
 ### Build the Docker Image
 
@@ -210,9 +216,34 @@ docker run -it --rm recipe-meal-planner
 docker run --rm recipe-meal-planner python -m pytest -v
 ```
 
-The Docker image uses Python 3.13 and installs project dependencies from `requirements.txt`.
+The Docker image uses Python 3.13-slim and installs project dependencies from `requirements.txt`.
 
-The `.dockerignore` file excludes unnecessary files, including virtual environments, Git metadata, and Python cache files.
+The `.dockerignore` file excludes unnecessary files from the Docker build context, including virtual environments, Git metadata, and Python cache files.
+
+The Docker image was successfully built, and all 25 automated tests passed inside the container.
+
+## Continuous Integration — GitHub Actions
+
+The project uses GitHub Actions to automatically run the pytest test suite.
+
+Workflow configuration:
+
+```text
+.github/workflows/tests.yml
+```
+
+The workflow:
+
+- Uses Python 3.13.
+- Installs project dependencies.
+- Runs the automated pytest suite.
+- Executes automatically when changes are pushed or pull requests target the main branch.
+
+The workflow was successfully configured and verified through GitHub Actions.
+
+All 25 automated tests passed in the final successful CI run.
+
+Pull Request #8 — GitHub Actions Automated Testing
 
 ## Git and GitHub Development Workflow
 
@@ -222,39 +253,54 @@ The development process includes:
 
 1. Planning features using GitHub Issues.
 2. Creating separate feature branches.
-3. Implementing functionality.
+3. Implementing application functionality.
 4. Writing and running automated tests.
 5. Reviewing changes through pull requests.
-6. Merging completed features into the main branch.
+6. Merging completed changes into the main branch.
+7. Using GitHub Actions to verify changes automatically.
 
 ### Completed Feature Pull Requests
 
 - Pull Request #4 — Search by Ingredient
 - Pull Request #5 — Random Meal Suggestion
 - Pull Request #6 — Scale Recipes by Servings
+- Pull Request #7 — Docker Support and Container Documentation
+- Pull Request #8 — GitHub Actions Automated Testing
+- Pull Request #9 — Security and Privacy Improvements
 
-The main branch contains all three completed project features.
+All completed changes have been merged into the main branch.
 
-## Project Security and Maintenance
+## Security and Privacy
 
-The project uses a `.gitignore` file to exclude unnecessary local files, including:
+Several improvements were made to strengthen repository security and privacy practices.
 
-- Python virtual environments.
-- Python cache files.
-- pytest cache files.
+These include:
 
-The Docker configuration also excludes unnecessary development files from the container build context.
+- Expanded `.gitignore` rules to exclude Python virtual environments, cache files, coverage reports, and editor files.
+- Added exclusions for environment variable files and private key files.
+- Preserved the ability to commit a safe `.env.example` template.
+- Reviewed `config.json` for sensitive information.
+- Inspected tracked repository files.
+- Searched tracked source files for common credential patterns.
+- Confirmed that no actual credentials were identified in the search.
 
-Additional security and privacy considerations will be reviewed as part of final project verification.
+The `.dockerignore` file also prevents unnecessary development files and Git metadata from being included in Docker build contexts.
 
-## Remaining Final Project Work
+Pull Request #9 — Security and Privacy Improvements
 
-- Complete and verify the Docker implementation.
-- Configure continuous integration using GitHub Actions.
-- Verify automated tests run through GitHub Actions.
-- Complete security and privacy reviews.
-- Perform final application and regression testing.
-- Complete the final project reflection.
+## Final Project Verification
+
+The final project was verified through several testing and development workflows.
+
+| Verification | Result |
+|---|---|
+| Local pytest suite | 25 tests passed |
+| Docker image build | Successful |
+| Docker container execution | Successful |
+| Docker pytest suite | 25 tests passed |
+| GitHub Actions CI | Successful |
+| Security and privacy review | Completed |
+| Git working tree | Clean after final merge |
 
 ## Repository
 
@@ -273,5 +319,7 @@ https://github.com/colinstack1/CPS310-Final-Project
 **Testing Framework:** pytest
 
 **Containerization:** Docker
+
+**Continuous Integration:** GitHub Actions
 
 **Version Control:** Git and GitHub
