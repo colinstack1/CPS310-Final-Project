@@ -1,182 +1,267 @@
 # CPS 310 Final Project — Final Reflection
 
-## 1. Feature Selection
+## 1. Project Summary
 
-**Recipe Management:** Search by Ingredient
+Which three features did you choose?
 
-**Meal Planning:** Random Meal Suggestion
-
-**Grocery / Calculations:** Scale Recipes by Servings
+What does each feature do in your final project?
 
 **Response:**
 
-I chose these three features because they make the Recipe & Meal Planner more useful and practical. Searching by ingredient allows users to find recipes based on ingredients they already have. Random meal suggestions help users decide what to make when they are unsure. Scaling recipes by servings allows users to adjust ingredient quantities based on how many people they are cooking for.
+I chose three features to make the Recipe & Meal Planner more useful.
 
-I chose these features because they could be developed and tested independently while contributing to the overall functionality of the application.
+- **Recipe Management – Search by Ingredient:** Allows users to search for recipes that contain a specific ingredient. It supports partial matches, different capitalization, and empty searches.
+- **Meal Planning – Random Meal Suggestion:** Allows users to receive a randomly selected recipe from the available collection. It displays the recipe details and handles situations where there are no recipes available.
+- **Grocery / Calculations – Scale Recipes by Servings:** Allows users to select a recipe and change the number of servings. The application automatically adjusts the ingredient quantities based on the new serving amount.
 
-All three selected features were successfully implemented and integrated into the application.
+All three features were implemented and added to the application's menu. They also have automated tests to verify that they work correctly.
 
-## 2. Current Progress
+## 2. Feature Challenge
 
-**Response:**
+Which feature was the most difficult to implement?
 
-I completed all three selected features:
-
-- **Search by Ingredient:** Allows users to find recipes containing a specific ingredient. Supports partial matches, case-insensitive searches, and handles empty searches and searches with no results.
-- **Random Meal Suggestion:** Randomly selects a recipe from the available collection and displays its details. Handles empty collections and individual recipes.
-- **Scale Recipes by Servings:** Adjusts ingredient quantities based on the desired number of servings. Handles fractional quantities and invalid serving inputs.
-
-Beyond the selected features, I also improved the overall development process by implementing Docker support, configuring GitHub Actions for automated testing, expanding the project's Git ignore rules, and reviewing the repository for security and privacy concerns.
-
-All 25 automated tests pass, and the project has been successfully merged into the main branch.
-
-## 3. Most Difficult Feature
+What specifically made it challenging?
 
 **Response:**
 
-Scale Recipes by Servings was one of the more challenging features because it required more than simply multiplying ingredient quantities.
+Scale Recipes by Servings was the most difficult feature to implement.
 
-I needed to account for different serving amounts, fractional ingredient quantities, and invalid inputs such as zero, negative numbers, and non-integer serving values.
+It required more than simply multiplying ingredient amounts. I needed to make sure the calculations worked when increasing or decreasing servings and when dealing with fractional ingredient quantities.
 
-I also needed to make sure the original recipe data was not modified when scaling a recipe. I addressed these situations by implementing validation and adding automated tests for the different scenarios.
+I also needed to handle invalid inputs, such as zero servings, negative numbers, and non-integer values. Another important part was making sure the original recipe was not changed when creating a scaled version.
 
-This helped me better understand the importance of handling edge cases and protecting the original data when modifying information.
+I added validation and automated tests to make sure these situations were handled correctly.
 
-## 4. GitHub Issues
+## 3. Git Workflow
 
-**Response:**
+Identify one branch and one pull request that best represent your development process.
 
-I created the following GitHub Issues to organize the three main project features:
-
-- Issue #1: Implement Search by Ingredient
-- Issue #2: Implement Random Meal Suggestion
-- Issue #3: Implement Recipe Scaling by Servings
-
-I used these issues to break the project into manageable tasks and track the implementation of each feature.
-
-I also used separate feature branches and pull requests to organize additional development work, including Docker support, GitHub Actions, and security improvements.
-
-This workflow helped me keep development organized and maintain a stable main branch.
-
-## 5. Branch / Pull Request
+What work happened there, and why did you separate that work from `main`?
 
 **Response:**
 
-The project used separate feature branches and pull requests throughout development.
+The `feature/scale-recipes` branch and Pull Request #6 best represent my development process.
 
-Some examples include:
+On this branch, I implemented the recipe scaling feature, connected it to the application menu, added automated tests, and updated the README.
 
-- Pull Request #4: Search by Ingredient
-- Pull Request #5: Random Meal Suggestion
-- Pull Request #7: Docker Support and Container Documentation
-- Pull Request #8: GitHub Actions Automated Testing
-- Pull Request #9: Security and Privacy Improvements
+I kept this work separate from the main branch so I could make changes and test the feature without affecting the existing application.
 
-Each branch allowed me to work on a specific improvement without directly changing the main branch.
+After completing the implementation and verifying that the tests passed, I pushed the branch to GitHub and submitted a pull request for review and merging.
 
-I tested the changes before submitting pull requests and reviewed the results before merging them.
+This helped me understand why developers use separate branches when working on new features.
 
-This helped me understand how feature branches, commits, pull requests, and automated checks work together in a development workflow.
+## 4. Commit Quality
 
-## 6. Meaningful Commit
+Identify one commit from your history that you think is especially good.
+
+What makes it a useful commit?
 
 **Response:**
 
 One meaningful commit was `6558b6e`, titled "Add Docker support and container documentation."
 
-This commit introduced the Dockerfile, .dockerignore file, and updated README documentation.
+This commit added the Dockerfile, .dockerignore file, and updated README documentation.
 
-These changes allowed the application to be built and run inside a Docker container. I also verified that all 25 automated tests passed inside the container.
+I think this was a useful commit because it kept all the changes related to Docker together. It also made it easier to understand what was added and why.
 
-Another meaningful commit was `d13d3ef`, which introduced the GitHub Actions workflow for automated testing.
+After creating the Docker setup, I built the image and ran all 25 automated tests inside the container to make sure everything worked.
 
-These commits demonstrate how I used smaller, focused changes to add development tools and improve the overall project.
+## 5. Testing Confidence
 
-## 7. Testing
+Which test gives you the most confidence in your project?
 
-**Response:**
-
-I started with seven existing pytest tests and expanded the test suite to 25 tests.
-
-The tests cover:
-
-**Search by Ingredient:**
-- Finding matching ingredients
-- Partial ingredient matching
-- Case-insensitive matching
-- No matching results
-- Empty searches
-- Whitespace handling
-
-**Random Meal Suggestion:**
-- Returning a valid recipe
-- Handling an empty collection
-- Handling a collection with one recipe
-- Preserving the original recipe collection
-
-**Scale Recipes by Servings:**
-- Doubling ingredient quantities
-- Reducing ingredient quantities
-- Handling fractional quantities
-- Preserving the original recipe
-- Rejecting zero servings
-- Rejecting negative servings
-- Rejecting non-integer servings
-- Handling invalid ingredient quantities
-
-All 25 tests passed during final local verification.
-
-I also verified that the tests passed inside Docker and through the GitHub Actions continuous integration workflow.
-
-## 8. Bug or Mistake
+Why?
 
 **Response:**
 
-One mistake I encountered during development was using the wrong GitHub repository URL when connecting my local repository to GitHub.
+One test that gives me confidence is `test_scale_recipe_does_not_modify_original`.
 
-I discovered the problem when I attempted to push my initial commit and received a "Repository not found" error.
+This test checks that scaling a recipe does not change the original recipe data.
 
-I checked the correct repository URL and used `git remote set-url origin` to update the connection. After correcting the URL, I successfully pushed my code.
+I think this is important because users should be able to adjust a recipe without permanently changing the original ingredient amounts.
 
-Another important learning experience was configuring GitHub Actions. I needed to make sure the workflow used the correct Python version, installed the required dependencies, and executed the pytest suite automatically.
+I also have tests for increasing servings, decreasing servings, fractional quantities, and invalid inputs.
 
-These experiences taught me the importance of troubleshooting errors systematically and verifying development configurations.
+Having these tests makes me more confident that the scaling feature works in different situations and does not accidentally change other recipe information.
 
-## 9. Current Code Quality
+## 6. Testing Curveball
 
-**Response:**
+Your entire test suite passes, but a user reports that one of your features is broken.
 
-Throughout the project, I made several improvements to code quality, reliability, and security.
-
-I expanded the automated test suite to cover normal functionality and edge cases. I also implemented Docker to make the application easier to run in a consistent environment.
-
-GitHub Actions was added to automatically run the test suite when changes are pushed or pull requests target the main branch.
-
-I also expanded the .gitignore file to exclude virtual environments, Python cache files, coverage reports, environment variable files, private keys, and editor-specific files.
-
-As part of the security review, I inspected config.json, reviewed tracked repository files, and searched for common credential patterns. No actual credentials were identified in the search.
-
-One area I would continue improving is input and data validation. Additional validation for incomplete or incorrectly formatted recipe data would make the application more reliable.
-
-## 10. Final Project Completion
+How could both things be true?
 
 **Response:**
 
-All planned project features and development improvements have been completed.
+This could happen because automated tests only check the situations that were included when the tests were written.
 
-The final project includes:
+A feature might work correctly for the test examples but still have problems with other inputs or situations that were not tested.
 
-- Three completed application features.
-- 25 passing automated pytest tests.
-- GitHub Issues and feature branches for organizing development.
-- Pull requests for reviewing and merging changes.
-- Docker support with a Dockerfile and .dockerignore.
-- GitHub Actions for automated testing.
-- Expanded Git ignore rules and security improvements.
-- Updated README documentation.
+For example, my ingredient search tests check partial matches, capitalization, empty searches, and searches with no results. However, there could still be an unusual recipe format that causes a problem.
 
-The application was successfully tested locally, inside a Docker container, and through GitHub Actions.
+This is why passing tests does not guarantee that an application is completely free of bugs. It is also important to manually test the application and consider situations that the automated tests might not cover.
 
-This project helped me develop a better understanding of Python testing, Git and GitHub workflows, Docker containers, continuous integration, and software security.
+## 7. Regression
 
-One of my biggest takeaways was learning how individual development tools work together to create a more organized, reliable, and maintainable software project.
+Describe one bug, mistake, or unintended behavior that your tests caught during development.
+
+What test exposed it?
+
+**Response:**
+
+One issue I wanted to make sure my application handled correctly was invalid ingredient quantities when scaling recipes.
+
+For example, an ingredient should not have a negative quantity. I added a test called `test_scale_recipe_rejects_invalid_ingredient_quantity` that changes the chicken breast quantity to -1 and checks that the application rejects it.
+
+The test passed, confirming that the application correctly handles this situation.
+
+Although this was more of an edge case than a bug I encountered, it helped me make the scaling feature more reliable and prevent incorrect calculations.
+
+## 8. Docker
+
+What problem does your Docker setup solve that `requirements.txt` alone does not?
+
+**Response:**
+
+The requirements.txt file tells Python which packages need to be installed for the application.
+
+Docker does more than that. It creates a container with a specific Python environment and includes the application files and dependencies needed to run the project.
+
+This makes it easier for another developer to run the application in a consistent environment without having to manually configure everything on their computer.
+
+I created a Dockerfile and .dockerignore file, built the image successfully, and verified that all 25 tests passed inside the container.
+
+## 9. Docker Curveball
+
+Your project works correctly on your computer but fails inside Docker.
+
+What are two things you would investigate first, and why?
+
+**Response:**
+
+The first thing I would check is whether all the required files are being copied into the Docker image. For example, the application needs access to app.py, recipe_utils.py, recipes.json, and config.json. If one of these files is missing, the application might not work correctly.
+
+The second thing I would check is whether the dependencies and Python version are configured correctly. Docker might be using a different environment than my computer, which could cause problems if something is missing or configured incorrectly.
+
+I would also check the Docker build output and error messages to help identify the problem.
+
+## 10. Continuous Integration
+
+Explain what happens from the moment you push a commit to GitHub until your GitHub Actions workflow finishes.
+
+**Response:**
+
+When I push a commit to GitHub, GitHub Actions automatically starts the testing workflow that I created.
+
+The workflow checks out the repository, sets up Python 3.13, installs the dependencies from requirements.txt, and runs the pytest test suite.
+
+After the tests finish, GitHub Actions reports whether the workflow passed or failed.
+
+If all the tests pass, the workflow receives a successful result. If a test fails, GitHub reports the failure so I can investigate and fix the problem.
+
+This allows me to automatically check my code whenever I make changes instead of relying only on running tests manually.
+
+## 11. CI Curveball
+
+What does a green CI result prove about your project?
+
+What does it not prove?
+
+**Response:**
+
+A green CI result proves that the automated tests completed successfully in the GitHub Actions environment.
+
+It gives me confidence that the code passed the tests that were included in the workflow.
+
+However, it does not prove that the application is completely free of bugs. The tests might not cover every possible situation, and there could still be problems that only happen when someone uses the application differently.
+
+This is why I think both automated testing and manually checking the application are important.
+
+## 12. AI-Assisted Development
+
+Describe one AI suggestion you accepted or adapted during the project.
+
+How did you verify that the suggestion was appropriate?
+
+**Response:**
+
+I primarily used ChatGPT throughout this project to help me understand code, plan features, write tests, and troubleshoot problems.
+
+One example was when I implemented the Scale Recipes by Servings feature. ChatGPT helped me understand how to adjust ingredient amounts based on the original and desired serving sizes.
+
+It also helped me consider situations such as invalid serving numbers and fractional ingredient amounts.
+
+I reviewed the suggested code, added automated tests, and manually tried the feature in my application. For example, I tested increasing Chicken Alfredo from four servings to eight servings to make sure the ingredient amounts doubled correctly.
+
+I also ran the complete test suite and verified that all 25 tests passed.
+
+This helped me understand that AI can be useful during development, but I still need to understand and test the code myself.
+
+## 13. AI Judgment
+
+Describe one AI suggestion that you rejected, changed significantly, or would not trust without further verification.
+
+Why?
+
+**Response:**
+
+One thing I learned was that I should not automatically assume everything ChatGPT suggests is correct.
+
+For example, when working on my README, some of the initial information ChatGPT provided was outdated or did not match the current state of my project.
+
+I checked the documentation against my actual code, test results, and GitHub repository before making changes.
+
+I corrected the information so that the README accurately described the completed features and project setup.
+
+This taught me that AI is a helpful tool, but I am still responsible for making sure the final work is correct.
+
+## 14. Security & Privacy
+
+Identify one security or privacy risk you checked for in your project.
+
+What did you do to reduce that risk?
+
+**Response:**
+
+One security concern I checked for was accidentally including passwords, private keys, or other sensitive information in my GitHub repository.
+
+I expanded my .gitignore file to prevent files such as environment variables, private keys, and unnecessary local files from being committed.
+
+I also reviewed my configuration file and searched the repository for common words associated with passwords and secrets.
+
+I did not find any actual credentials in the files I reviewed.
+
+This helped me understand why it is important to check what gets uploaded to GitHub and keep sensitive information out of a repository.
+
+## 15. Professional Handoff
+
+Imagine another developer clones your repository tomorrow and you are unavailable to help them.
+
+What parts of your repository would help them understand, run, test, and continue the project?
+
+**Response:**
+
+If another developer needed to continue my project, I would want them to be able to understand and run it without needing my help.
+
+I updated the README with instructions for installing dependencies, starting the application, and running the tests.
+
+I also included instructions for building and running the Docker container.
+
+The repository contains the application code, recipe data, configuration file, automated tests, Docker files, and GitHub Actions workflow.
+
+These files would help another developer understand how the application works, test it, and make future changes.
+
+## 16. Final Self-Assessment
+
+What part of the project are you most proud of?
+
+If you had one additional week, what would you improve first and why?
+
+**Response:**
+
+I am most proud of completing all three features and getting the application working with 25 passing tests.
+
+I also learned how to use GitHub Issues, branches, commits, and pull requests to organize my work. Setting up Docker and GitHub Actions helped me understand more of the development process beyond just writing Python code.
+
+If I had another week, I would spend more time improving input validation and making the application easier to use. I would especially like to improve how the application handles incomplete or incorrectly formatted recipe information.
+
+Overall, this project helped me become more comfortable with Python development and understand how different tools work together throughout a software project.
