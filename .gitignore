@@ -1,3 +1,25 @@
+# Python virtual environments
 .venv/
+venv/
+
+# Python cache
 __pycache__/
+*.py[cod]
 .pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+
+# Editor files
+.vscode/
+.idea/
